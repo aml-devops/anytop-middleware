@@ -18,7 +18,7 @@ public interface SimCardRepository extends JpaRepository<SimCard, Long> {
 	@Modifying
 	@Transactional
 	@Query(value = """
-	    UPDATE sim_card
+	    UPDATE sim_cards
 	    SET balance = balance - :amount
 	    WHERE id = :simId
 	      AND balance >= :amount
