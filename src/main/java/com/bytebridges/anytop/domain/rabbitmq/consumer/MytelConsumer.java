@@ -55,7 +55,7 @@ public class MytelConsumer {
 			    return;
 			}
 
-			log.info("MYTEL_PROCESSING_STARTED txnId={}", txnId);
+			//log.info("MYTEL_PROCESSING_STARTED txnId={}", txnId);
 
 			// STEP 4
 			// dispatch async worker
@@ -73,7 +73,7 @@ public class MytelConsumer {
 
 			long duration = System.currentTimeMillis() - start;
 
-			log.info("MYTEL_DISPATCHED txnId={} durationMs={}", txn.getId(), duration);
+			//log.info("MYTEL_DISPATCHED txnId={} durationMs={}", txn.getId(), duration);
 
 		} catch (Exception ex) {
 

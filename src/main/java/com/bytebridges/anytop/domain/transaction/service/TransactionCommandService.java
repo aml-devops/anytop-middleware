@@ -42,7 +42,7 @@ public class TransactionCommandService {
 
 		transactionRepository.save(txn);
 
-		log.info("TOPUP_CREATED txnId={} operator={} amount={}", txn.getId(), operator, amount);
+		//log.info("TOPUP_CREATED txnId={} operator={} amount={}", txn.getId(), operator, amount);
 
 		// IMPORTANT:
 		// send RabbitMQ message AFTER COMMIT
@@ -53,7 +53,7 @@ public class TransactionCommandService {
 
 				producer.send(new TopupMessage(txn.getId(), operator, txn.getMessageId()));
 
-				log.info("TOPUP_QUEUED txnId={} operator={}", txn.getId(), operator);
+				//log.info("TOPUP_QUEUED txnId={} operator={}", txn.getId(), operator);
 			}
 		});
 
@@ -64,13 +64,7 @@ public class TransactionCommandService {
 
 		return TopupResponseDto.builder().txnId(txn.getId()).status(txn.getStatus().name())
 				.message("Topup request accepted and queued").operator(txn.getOperator())
-				.phoneNumber(maskPhone(txn.getPhoneNumber())).amount(txn.getAmount()).messageId(txn.getMessageId())
+				.phoneNumber(txn.getPhoneNumber()).amount(txn.getAmount()).messageId(txn.getMessageId())
 				.createdAt(txn.getCreatedAt()).build();
-	}
-
-	private String maskPhone(String phone) {
-		if (phone == null || phone.length() < 5)
-			return "****";
-		return phone.substring(0, 3) + "****" + phone.substring(phone.length() - 2);
 	}
 }

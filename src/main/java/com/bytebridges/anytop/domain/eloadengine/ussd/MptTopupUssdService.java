@@ -22,8 +22,8 @@ public class MptTopupUssdService implements UssdTopupService {
 	public TxnStatus topup(Long txnId, String port, String password, String mobile, String amount) {
 
 		long startTime = System.currentTimeMillis();
-		String maskedMobile = mask(mobile);
-		log.info("MPT_TOPUP_STARTED txId={} port={} mobile={} amount={}", txnId, port, maskedMobile, amount);
+		//String maskedMobile = mask(mobile);
+		log.info("MPT_TOPUP_STARTED txId={} port={} mobile={} amount={}", txnId, port, mobile, amount);
 
 		try {
 			// STEP 1

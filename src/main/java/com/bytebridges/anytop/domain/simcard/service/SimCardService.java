@@ -66,7 +66,7 @@ public class SimCardService {
 
 			OperatorBalanceResponseDto response = new OperatorBalanceResponseDto(operators, grandTotal);
 
-			log.info("Operator balances fetched successfully | operators={}", operators.size());
+			//log.info("Operator balances fetched successfully | operators={}", operators.size());
 
 			return ServiceResponse.success(response, "Operator balances fetched successfully");
 

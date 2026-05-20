@@ -25,9 +25,9 @@ public class MytelTopupUssdService implements UssdTopupService {
 
 		long startTime = System.currentTimeMillis();
 
-		String maskedMobile = mask(mobile);
+		//String maskedMobile = mask(mobile);
 		
-		log.info("MYTEL_TOPUP_STARTED txId={} port={} mobile={} amount={}", txnId, port, maskedMobile, amount);
+		log.info("MYTEL_TOPUP_STARTED txId={} port={} mobile={} amount={}", txnId, port, mobile, amount);
 
 		try {
 
@@ -47,10 +47,10 @@ public class MytelTopupUssdService implements UssdTopupService {
 
 			long d1 = System.currentTimeMillis() - t1;
 
-			log.debug("MYTEL_STEP1_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port, maskedMobile, d1, safeResp(response));
+			log.debug("MYTEL_STEP1_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port, mobile, d1, safeResp(response));
 
 			if (isInvalid(response)) {
-				return fail(txnId, port, maskedMobile, "STEP1");
+				return fail(txnId, port, mobile, "STEP1");
 			}
 
 			// =========================================================
@@ -68,10 +68,10 @@ public class MytelTopupUssdService implements UssdTopupService {
 			long d2 = System.currentTimeMillis() - t2;
 
 			log.debug("MYTEL_STEP2_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port,
-					maskedMobile, d2, safeResp(response));
+					mobile, d2, safeResp(response));
 
 			if (isInvalid(response)) {
-				return fail(txnId, port, maskedMobile, "STEP2");
+				return fail(txnId, port, mobile, "STEP2");
 			}
 
 			// =========================================================
@@ -86,10 +86,10 @@ public class MytelTopupUssdService implements UssdTopupService {
 
 			long d3 = System.currentTimeMillis() - t3;
 
-			log.debug("MYTEL_STEP3_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port, maskedMobile, d3, safeResp(response));
+			log.debug("MYTEL_STEP3_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port, mobile, d3, safeResp(response));
  
 			if (isInvalid(response)) {
-				return fail(txnId, port, maskedMobile, "STEP3");
+				return fail(txnId, port, mobile, "STEP3");
 			}
 
 			// =========================================================
@@ -105,10 +105,10 @@ public class MytelTopupUssdService implements UssdTopupService {
 			long d4 = System.currentTimeMillis() - t4;
 
 			log.debug("MYTEL_STEP4_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port,
-					maskedMobile, d4, safeResp(response));
+					mobile, d4, safeResp(response));
 
 			if (isInvalid(response)) {
-				return fail(txnId, port, maskedMobile, "STEP4");
+				return fail(txnId, port, mobile, "STEP4");
 			}
 
 			// =========================================================
@@ -126,10 +126,10 @@ public class MytelTopupUssdService implements UssdTopupService {
 			long d5 = System.currentTimeMillis() - t5;
 
 			log.debug("MYTEL_STEP5_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port,
-					maskedMobile, d5, safeResp(response));
+					mobile, d5, safeResp(response));
 
 			if (isInvalid(response)) {
-				return fail(txnId, port, maskedMobile, "STEP5");
+				return fail(txnId, port, mobile, "STEP5");
 			}
 
 			// =========================================================
@@ -145,10 +145,10 @@ public class MytelTopupUssdService implements UssdTopupService {
 			long d6 = System.currentTimeMillis() - t6;
 
 			log.debug("MYTEL_STEP6_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port,
-					maskedMobile, d6, safeResp(response));
+					mobile, d6, safeResp(response));
 
 			if (isInvalid(response)) {
-				return fail(txnId, port, maskedMobile, "STEP6");
+				return fail(txnId, port, mobile, "STEP6");
 			}
 
 			// =========================================================
@@ -163,7 +163,7 @@ public class MytelTopupUssdService implements UssdTopupService {
 
 			long d7 = System.currentTimeMillis() - t7;
 
-			log.debug("MYTEL_STEP7_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port, maskedMobile, d7, safeResp(response));
+			log.debug("MYTEL_STEP7_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port, mobile, d7, safeResp(response));
 
 			// =========================================================
 			// FINAL RESULT
@@ -173,12 +173,12 @@ public class MytelTopupUssdService implements UssdTopupService {
 
 			if (isSuccess(response)) {
 
-				log.info("MYTEL_TOPUP_SUCCESS txId={} port={} mobile={} amount={} totalDurationMs={}", txnId, port, maskedMobile, amount, totalTime);
+				log.info("MYTEL_TOPUP_SUCCESS txId={} port={} mobile={} amount={} totalDurationMs={}", txnId, port, mobile, amount, totalTime);
 
 				return TxnStatus.SUCCESS;
 			}
 
-			log.warn("MYTEL_TOPUP_FAILED txId={} port={} mobile={} amount={} totalDurationMs={}", txnId, port, maskedMobile, amount, totalTime);
+			log.warn("MYTEL_TOPUP_FAILED txId={} port={} mobile={} amount={} totalDurationMs={}", txnId, port, mobile, amount, totalTime);
 
 			return TxnStatus.FAILED;
 
@@ -186,7 +186,7 @@ public class MytelTopupUssdService implements UssdTopupService {
 
 			long totalTime = System.currentTimeMillis() - startTime;
 
-			log.error("MYTEL_TOPUP_ERROR txId={} port={} mobile={} durationMs={} errorType={}", txnId, port, maskedMobile, totalTime, e.getClass().getSimpleName(), e);
+			log.error("MYTEL_TOPUP_ERROR txId={} port={} mobile={} durationMs={} errorType={}", txnId, port, mobile, totalTime, e.getClass().getSimpleName(), e);
 
 			return TxnStatus.FAILED;
 		}

@@ -24,9 +24,9 @@ public class U9TopupUssdService implements UssdTopupService {
 
 		long startTime = System.currentTimeMillis();
 
-		String maskedMobile = mask(mobile);
+		//String maskedMobile = mask(mobile);
 		
-		log.info("U9_TOPUP_STARTED txId={} port={} mobile={} amount={}", txnId, port, maskedMobile, amount);
+		log.info("U9_TOPUP_STARTED txId={} port={} mobile={} amount={}", txnId, port, mobile, amount);
 
 		try {
 
@@ -36,7 +36,7 @@ public class U9TopupUssdService implements UssdTopupService {
 
 			String ussd = "*116*1*" + mobile + "*" + amount + "*"+ password + "*1#";
 
-			log.debug("U9_STEP1_REQUEST txId={} port={} mobile={} amount={}", txnId, port, maskedMobile, amount);
+			log.debug("U9_STEP1_REQUEST txId={} port={} mobile={} amount={}", txnId, port, mobile, amount);
 
 			long t1 = System.currentTimeMillis();
 
@@ -45,12 +45,12 @@ public class U9TopupUssdService implements UssdTopupService {
 			long d1 = System.currentTimeMillis() - t1;
 
 			log.debug("U9_STEP1_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port,
-					maskedMobile, d1, safeResp(response));
+					mobile, d1, safeResp(response));
 
 			if (response == null || response.getResp() == null) {
 
 				log.warn("U9_TOPUP_STEP1_FAILED txId={} port={} mobile={} reason=NULL_RESPONSE", txnId, port,
-						maskedMobile);
+						mobile);
 
 				return TxnStatus.FAILED;
 			}
@@ -64,13 +64,13 @@ public class U9TopupUssdService implements UssdTopupService {
 			if (isSuccess(response)) {
 
 				log.info("U9_TOPUP_SUCCESS txId={} port={} mobile={} amount={} totalDurationMs={}", txnId, port,
-						maskedMobile, amount, totalTime);
+						mobile, amount, totalTime);
 
 				return TxnStatus.SUCCESS;
 			}
 
 			log.warn("U9_TOPUP_FAILED txId={} port={} mobile={} amount={} totalDurationMs={}", txnId, port,
-					maskedMobile, amount, totalTime);
+					mobile, amount, totalTime);
 
 			return TxnStatus.FAILED;
 
@@ -78,7 +78,7 @@ public class U9TopupUssdService implements UssdTopupService {
 
 			long totalTime = System.currentTimeMillis() - startTime;
 
-			log.error("U9_TOPUP_ERROR txId={} port={} mobile={} durationMs={} errorType={}", txnId, port, maskedMobile,
+			log.error("U9_TOPUP_ERROR txId={} port={} mobile={} durationMs={} errorType={}", txnId, port, mobile,
 					totalTime, e.getClass().getSimpleName(), e);
 
 			return TxnStatus.FAILED;

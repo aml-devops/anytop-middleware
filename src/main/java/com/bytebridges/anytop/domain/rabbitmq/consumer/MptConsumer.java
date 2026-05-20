@@ -55,7 +55,7 @@ public class MptConsumer {
 			    return;
 			}
 
-			log.info("MPT_PROCESSING_STARTED txnId={}", txnId);
+			//log.info("MPT_PROCESSING_STARTED txnId={}", txnId);
 
 			// STEP 4
 			// dispatch async worker
@@ -73,7 +73,7 @@ public class MptConsumer {
 
 			long duration = System.currentTimeMillis() - start;
 
-			log.info("MPT_DISPATCHED txnId={} durationMs={}", txn.getId(), duration);
+			//log.info("MPT_DISPATCHED txnId={} durationMs={}", txn.getId(), duration);
 
 		} catch (Exception ex) {
 

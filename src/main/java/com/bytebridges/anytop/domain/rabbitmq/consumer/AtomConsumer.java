@@ -55,7 +55,7 @@ public class AtomConsumer {
 			    return;
 			}
 
-			log.info("ATOM_PROCESSING_STARTED txnId={}", txnId);
+			//log.info("ATOM_PROCESSING_STARTED txnId={}", txnId);
 
 			// STEP 4
 			// dispatch async worker
@@ -73,7 +73,7 @@ public class AtomConsumer {
 
 			long duration = System.currentTimeMillis() - start;
 
-			log.info("ATOM_DISPATCHED txnId={} durationMs={}", txn.getId(), duration);
+			//log.info("ATOM_DISPATCHED txnId={} durationMs={}", txn.getId(), duration);
 
 		} catch (Exception ex) {
 

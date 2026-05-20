@@ -55,7 +55,7 @@ public class U9Consumer {
 			    return;
 			}
 
-			log.info("U9_PROCESSING_STARTED txnId={}", txnId);
+			//log.info("U9_PROCESSING_STARTED txnId={}", txnId);
 
 			// STEP 4
 			// dispatch async worker
@@ -73,7 +73,7 @@ public class U9Consumer {
 
 			long duration = System.currentTimeMillis() - start;
 
-			log.info("U9_DISPATCHED txnId={} durationMs={}", txn.getId(), duration);
+			//log.info("U9_DISPATCHED txnId={} durationMs={}", txn.getId(), duration);
 
 		} catch (Exception ex) {
 

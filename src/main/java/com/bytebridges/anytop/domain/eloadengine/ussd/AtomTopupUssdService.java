@@ -24,9 +24,9 @@ public class AtomTopupUssdService implements UssdTopupService {
 
 		long startTime = System.currentTimeMillis();
 
-		String maskedMobile = mask(mobile);
+		//String maskedMobile = mask(mobile);
 		
-		log.info("ATOM_TOPUP_STARTED txId={} port={} mobile={} amount={}", txnId, port, maskedMobile, amount);
+		log.info("ATOM_TOPUP_STARTED txId={} port={} mobile={} amount={}", txnId, port, mobile, amount);
 
 		try {
 
@@ -38,7 +38,7 @@ public class AtomTopupUssdService implements UssdTopupService {
 
 			String step1 = "*555*" + mobile + "*9#";
 
-			log.debug("ATOM_STEP1_REQUEST txId={} port={} mobile={}", txnId, port, maskedMobile);
+			log.debug("ATOM_STEP1_REQUEST txId={} port={} mobile={}", txnId, port, mobile);
 
 			long t1 = System.currentTimeMillis();
 
@@ -47,12 +47,12 @@ public class AtomTopupUssdService implements UssdTopupService {
 			long d1 = System.currentTimeMillis() - t1;
 
 			log.debug("ATOM_STEP1_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port,
-					maskedMobile, d1, safeResp(response));
+					mobile, d1, safeResp(response));
 
 			if (response == null || response.getResp() == null) {
 
 				log.warn("ATOM_TOPUP_STEP1_FAILED txId={} port={} mobile={} reason=NULL_RESPONSE", txnId, port,
-						maskedMobile);
+						mobile);
 
 				return TxnStatus.FAILED;
 			}
@@ -63,7 +63,7 @@ public class AtomTopupUssdService implements UssdTopupService {
 
 			if (hasText(response, "amount")) {
 
-				log.debug("ATOM_STEP2_REQUEST txId={} port={} mobile={} amount={}", txnId, port, maskedMobile, amount);
+				log.debug("ATOM_STEP2_REQUEST txId={} port={} mobile={} amount={}", txnId, port, mobile, amount);
 
 				long t2 = System.currentTimeMillis();
 
@@ -72,12 +72,12 @@ public class AtomTopupUssdService implements UssdTopupService {
 				long d2 = System.currentTimeMillis() - t2;
 
 				log.debug("ATOM_STEP2_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port,
-						maskedMobile, d2, safeResp(response));
+						mobile, d2, safeResp(response));
 
 				if (response == null || response.getResp() == null) {
 
 					log.warn("ATOM_TOPUP_STEP2_FAILED txId={} port={} mobile={} reason=NULL_RESPONSE", txnId, port,
-							maskedMobile);
+							mobile);
 
 					return TxnStatus.FAILED;
 				}
@@ -89,7 +89,7 @@ public class AtomTopupUssdService implements UssdTopupService {
 
 			if (hasText(response, "m-pin")) {
 
-				log.debug("ATOM_STEP3_REQUEST txId={} port={} mobile={}", txnId, port, maskedMobile);
+				log.debug("ATOM_STEP3_REQUEST txId={} port={} mobile={}", txnId, port, mobile);
 
 				long t3 = System.currentTimeMillis();
 
@@ -98,12 +98,12 @@ public class AtomTopupUssdService implements UssdTopupService {
 				long d3 = System.currentTimeMillis() - t3;
 
 				log.debug("ATOM_STEP3_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId, port,
-						maskedMobile, d3, safeResp(response));
+						mobile, d3, safeResp(response));
 
 				// SECOND CONFIRMATION
 				if (hasText(response, "m-pin")) {
 
-					log.warn("ATOM_TOPUP_CONFIRM_RETRY txId={} port={} mobile={}", txnId, port, maskedMobile);
+					log.warn("ATOM_TOPUP_CONFIRM_RETRY txId={} port={} mobile={}", txnId, port, mobile);
 
 					long t4 = System.currentTimeMillis();
 
@@ -112,7 +112,7 @@ public class AtomTopupUssdService implements UssdTopupService {
 					long d4 = System.currentTimeMillis() - t4;
 
 					log.debug("ATOM_STEP3_RETRY_RESPONSE txId={} port={} mobile={} durationMs={} response={}", txnId,
-							port, maskedMobile, d4, safeResp(response));
+							port, mobile, d4, safeResp(response));
 				}
 			}
 
@@ -125,13 +125,13 @@ public class AtomTopupUssdService implements UssdTopupService {
 			if (isSuccess(response)) {
 
 				log.info("ATOM_TOPUP_SUCCESS txId={} port={} mobile={} amount={} totalDurationMs={}", txnId, port,
-						maskedMobile, amount, totalTime);
+						mobile, amount, totalTime);
 
 				return TxnStatus.SUCCESS;
 			}
 
 			log.warn("ATOM_TOPUP_FAILED txId={} port={} mobile={} amount={} totalDurationMs={}", txnId, port,
-					maskedMobile, amount, totalTime);
+					mobile, amount, totalTime);
 
 			return TxnStatus.FAILED;
 
@@ -140,7 +140,7 @@ public class AtomTopupUssdService implements UssdTopupService {
 			long totalTime = System.currentTimeMillis() - startTime;
 
 			log.error("ATOM_TOPUP_ERROR txId={} port={} mobile={} durationMs={} errorType={}", txnId, port,
-					maskedMobile, totalTime, e.getClass().getSimpleName(), e);
+					mobile, totalTime, e.getClass().getSimpleName(), e);
 
 			return TxnStatus.FAILED;
 		}

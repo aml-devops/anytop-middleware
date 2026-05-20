@@ -40,7 +40,7 @@ public class UssdGatewayClient {
                     .bodyToMono(String.class)
                     .block();
 
-            log.info("USSD Response | port={} | response={}", port, response);
+            //log.info("USSD Response | port={} | response={}", port, response);
 
             return mapper.readValue(response, Message.class);
 

@@ -94,14 +94,7 @@ public class GsmWorker {
 				);
 
 			//log.info("TOPUP_DONE txnId={} result={}", txnId, result);
-			log.info(
-			        "TOPUP_DONE txnId={} operator={} simId={} port={} result={}",
-			        txnId,
-			        txn.getOperator(),
-			        sim.getId(),
-			        sim.getSimName(),
-			        result
-			);
+			///log.info("TOPUP_DONE txnId={} operator={} simId={} port={} result={}", txnId, txn.getOperator(), sim.getId(), sim.getSimName(), result);
 
 		} catch (Exception ex) {
 
