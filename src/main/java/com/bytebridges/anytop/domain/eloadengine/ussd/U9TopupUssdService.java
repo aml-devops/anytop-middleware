@@ -34,13 +34,13 @@ public class U9TopupUssdService implements UssdTopupService {
 			// STEP 1
 			// =========================================================
 
-			String ussd = "*116*1*" + mobile + "*" + amount + "*"+ password + "*1#";
+			String step1Request = "*116*1*" + mobile + "*" + amount + "*"+ password + "*1#";
 
-			log.debug("U9_STEP1_REQUEST txId={} port={} mobile={} amount={}", txnId, port, mobile, amount);
+			log.debug("U9_STEP1_REQUEST txId={} request={}", txnId, step1Request);
 
 			long t1 = System.currentTimeMillis();
 
-			Message response = client.call(config.getEndpoints().getUssdGateway(), port, ussd);
+			Message response = client.call(config.getEndpoints().getUssdGateway(), port, step1Request);
 
 			long d1 = System.currentTimeMillis() - t1;
 

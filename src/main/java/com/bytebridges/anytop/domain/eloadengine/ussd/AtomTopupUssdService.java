@@ -36,13 +36,13 @@ public class AtomTopupUssdService implements UssdTopupService {
 			// STEP 1
 			// =========================================================
 
-			String step1 = "*555*" + mobile + "*9#";
+			String step1Request = "*555*" + mobile + "*9#";
 
-			log.debug("ATOM_STEP1_REQUEST txId={} port={} mobile={}", txnId, port, mobile);
+			log.debug("ATOM_STEP1_REQUEST txId={} request={}", txnId, step1Request);
 
 			long t1 = System.currentTimeMillis();
 
-			response = client.call(config.getEndpoints().getUssdGateway(), port, step1);
+			response = client.call(config.getEndpoints().getUssdGateway(), port, step1Request);
 
 			long d1 = System.currentTimeMillis() - t1;
 
@@ -60,10 +60,9 @@ public class AtomTopupUssdService implements UssdTopupService {
 			// =========================================================
 			// STEP 2
 			// =========================================================
-
 			if (hasText(response, "amount")) {
 
-				log.debug("ATOM_STEP2_REQUEST txId={} port={} mobile={} amount={}", txnId, port, mobile, amount);
+				log.debug("ATOM_STEP2_REQUEST txId={} request={}", txnId, amount);
 
 				long t2 = System.currentTimeMillis();
 
@@ -89,7 +88,7 @@ public class AtomTopupUssdService implements UssdTopupService {
 
 			if (hasText(response, "m-pin")) {
 
-				log.debug("ATOM_STEP3_REQUEST txId={} port={} mobile={}", txnId, port, mobile);
+				log.debug("ATOM_STEP3_REQUEST txId={} request={}", txnId, password);
 
 				long t3 = System.currentTimeMillis();
 

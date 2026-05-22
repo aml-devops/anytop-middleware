@@ -136,7 +136,7 @@ public class MytelTopupUssdService implements UssdTopupService {
 			// STEP 6 : PASSWORD
 			// =========================================================
 
-			log.debug("MYTEL_STEP6_REQUEST txId={}request={}", txnId, password);
+			log.debug("MYTEL_STEP6_REQUEST txId={} request={}", txnId, password);
 
 			long t6 = System.currentTimeMillis();
 
